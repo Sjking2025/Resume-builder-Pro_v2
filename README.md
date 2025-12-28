@@ -127,27 +127,141 @@ A 100% free, AI-powered resume platform that feels like premium tools (Resume.io
 
 ```
 Resume Builder Platform/
-├── client/                 # Frontend React application
+│
+├── client/                           # Frontend React Application
+│   ├── public/                      # Static assets
+│   │   └── vite.svg                # Vite logo
 │   ├── src/
-│   │   ├── components/    # React components
-│   │   │   ├── editor/   # Form components
-│   │   │   ├── templates/# Resume templates
-│   │   │   ├── preview/  # Live preview
-│   │   │   └── DraftProtection/ # Auto-save system
-│   │   ├── pages/        # Page components
-│   │   ├── store/        # Zustand store
-│   │   └── main.jsx      # Entry point
-│   └── package.json
+│   │   ├── components/             # React Components
+│   │   │   ├── ai/                 # AI Analysis Components
+│   │   │   │   ├── ATSScoreCard.jsx           # ATS score display
+│   │   │   │   ├── AnalysisProgress.jsx       # Analysis loading states
+│   │   │   │   ├── CareerGuidance.jsx         # Career recommendations
+│   │   │   │   ├── ImprovementSuggestions.jsx # Content improvement tips
+│   │   │   │   ├── JDMatcher.jsx              # Job description matching
+│   │   │   │   └── SkillGapAnalysis.jsx       # Skill gap visualization
+│   │   │   │
+│   │   │   ├── DraftProtection/    # Auto-save System
+│   │   │   │   └── DraftProtection.jsx        # Draft auto-save wrapper
+│   │   │   │
+│   │   │   ├── editor/             # Form Input Components
+│   │   │   │   ├── AchievementsForm.jsx       # Achievements/certifications
+│   │   │   │   ├── EducationForm.jsx          # Education history
+│   │   │   │   ├── ExperienceForm.jsx         # Work experience
+│   │   │   │   ├── PersonalInfoForm.jsx       # Contact information
+│   │   │   │   ├── ProjectsForm.jsx           # Projects portfolio
+│   │   │   │   └── SkillsForm.jsx             # Technical & soft skills
+│   │   │   │
+│   │   │   ├── import/             # Resume Import
+│   │   │   │   └── ResumeImportModal.jsx      # PDF upload & parsing modal
+│   │   │   │
+│   │   │   ├── preview/            # Live Preview
+│   │   │   │   └── LivePreview.jsx            # Real-time resume preview
+│   │   │   │
+│   │   │   └── templates/          # 18 Resume Templates
+│   │   │       ├── ATSTemplate.jsx            # ATS-optimized layout
+│   │   │       ├── AcademicTemplate.jsx       # Academic/Research focused
+│   │   │       ├── BlueAccentTemplate.jsx     # Blue color scheme
+│   │   │       ├── BoldHeaderTemplate.jsx     # Bold header design
+│   │   │       ├── ClassicTemplate.jsx        # Traditional serif style
+│   │   │       ├── CleanGridTemplate.jsx      # Grid-based layout
+│   │   │       ├── CompactTemplate.jsx        # Dense information layout
+│   │   │       ├── CorporateTemplate.jsx      # Corporate professional
+│   │   │       ├── CreativeTemplate.jsx       # Creative industries
+│   │   │       ├── ElegantTemplate.jsx        # Elegant serif design
+│   │   │       ├── ExecutiveTemplate.jsx      # Executive level
+│   │   │       ├── MinimalTemplate.jsx        # Minimalist design
+│   │   │       ├── ModernSplitTemplate.jsx    # Two-tone split layout
+│   │   │       ├── ModernTemplate.jsx         # Modern sans-serif
+│   │   │       ├── ProfessionalTemplate.jsx   # Professional layout
+│   │   │       ├── SidebarTemplate.jsx        # Sidebar navigation
+│   │   │       ├── TechnicalTemplate.jsx      # Tech-focused layout
+│   │   │       └── TwoColumnTemplate.jsx      # Classic two-column
+│   │   │
+│   │   ├── config/                 # Configuration
+│   │   │   └── api.js              # API endpoints configuration
+│   │   │
+│   │   ├── pages/                  # Page Components
+│   │   │   ├── AIAnalysisPage.jsx  # AI resume analysis page
+│   │   │   ├── EditorPage.jsx      # Main resume editor
+│   │   │   └── HomePage.jsx        # Landing page
+│   │   │
+│   │   ├── store/                  # State Management
+│   │   │   └── useResumeStore.js   # Zustand store (resume data)
+│   │   │
+│   │   ├── App.css                 # App-level styles
+│   │   ├── App.jsx                 # Root component with routing
+│   │   ├── index.css               # Global styles & Tailwind
+│   │   └── main.jsx                # React entry point
+│   │
+│   ├── .gitignore                  # Git ignore rules
+│   ├── eslint.config.js            # ESLint configuration
+│   ├── index.html                  # HTML entry point
+│   ├── package.json                # Dependencies & scripts
+│   ├── package-lock.json           # Locked dependency versions
+│   ├── postcss.config.js           # PostCSS configuration
+│   ├── tailwind.config.js          # Tailwind CSS configuration
+│   └── vite.config.js              # Vite build configuration
 │
-├── server/                # Backend Node.js server
-│   ├── routes/           # API routes
-│   ├── services/         # Business logic
-│   │   └── pdfGenerator.js
-│   ├── index.js          # Server entry point
-│   └── package.json
+├── server/                          # Backend Node.js Gateway
+│   ├── routes/                     # API Routes
+│   │   ├── ai.js                   # AI service proxy routes
+│   │   └── pdf.js                  # PDF export routes
+│   │
+│   ├── services/                   # Business Logic
+│   │   └── pdfGenerator.js         # Puppeteer PDF generation
+│   │
+│   ├── .env.example                # Environment variables template
+│   ├── .gitignore                  # Git ignore rules
+│   ├── index.js                    # Express server entry point
+│   ├── package.json                # Dependencies & scripts
+│   └── package-lock.json           # Locked dependency versions
 │
-└── README.md
+├── ai_service/                      # Python AI Microservice
+│   ├── agents/                     # AI Agent Definitions (deleted - simplified)
+│   │
+│   ├── crew/                       # Agent Orchestration
+│   │   ├── __init__.py             # Package initializer
+│   │   └── resume_crew.py          # AI crew logic (Google Gemini)
+│   │
+│   ├── utils/                      # Utility Functions
+│   │   ├── __init__.py             # Package initializer
+│   │   └── text_extraction.py     # PDF text extraction (PyPDF2)
+│   │
+│   ├── .env.example                # Environment template (GOOGLE_API_KEY)
+│   ├── .gitignore                  # Git ignore rules
+│   ├── main.py                     # FastAPI server entry point
+│   └── requirements.txt            # Python dependencies
+│
+├── screenshots/                     # Template Preview Images
+│   └── (18 template screenshots)   # For README documentation
+│
+├── .git/                           # Git repository data
+├── .gitignore                      # Root git ignore rules
+├── README.md                       # Project documentation
+├── eslint.config.js                # Root ESLint config
+├── package.json                    # Root package file
+├── package-lock.json               # Root dependency lock
+├── postcss.config.js               # PostCSS config
+├── tailwind.config.js              # Tailwind config
+└── vite.config.js                  # Root Vite config
 ```
+
+### Key Directories Explained
+
+**Client (Frontend)**
+- **components/ai**: AI-powered analysis UI components
+- **components/editor**: Form inputs for resume sections
+- **components/templates**: 18 professionally designed resume layouts
+- **store**: Zustand state management for resume data
+
+**Server (Backend)**
+- **routes**: Express API endpoints that proxy to Python AI service
+- **services**: PDF generation using Puppeteer
+
+**AI Service (Python)**
+- **crew**: Google Gemini-powered resume parsing and analysis
+- **utils**: PDF text extraction utilities
 
 ## 🎨 Features in Detail
 
